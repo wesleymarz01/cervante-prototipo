@@ -111,6 +111,7 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
 .top{border-bottom:0}.top::after{content:'';display:block;height:3px;background:linear-gradient(90deg,#1f9d4a 0 33.3%,#f6efe0 33.3% 66.6%,#e00512 66.6%)}
 .hero h1{letter-spacing:0;text-shadow:none}
 .inc-head{margin:44px 0 26px;padding:22px 20px;border-radius:20px;text-align:center;border:1px dashed color-mix(in srgb,var(--lime) 50%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--lime) 10%,#0000),#0000)}.inc-head h2{margin:6px 0 6px;font-size:clamp(26px,5vw,36px)}.inc-head p{margin:0 auto;max-width:560px;color:var(--muted);font-size:15.5px}.inc-k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--lime);border:1px solid color-mix(in srgb,var(--lime) 45%,transparent);padding:5px 12px;border-radius:999px}
+.credbtn{background:none;border:1px solid var(--line);color:var(--muted);font:600 13.5px system-ui;padding:8px 16px;border-radius:999px;cursor:pointer}.credbtn:hover{color:var(--cream);border-color:var(--gold)}.credits{width:min(520px,94vw);border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--cream);padding:20px;max-height:86vh;overflow:auto}.credits::backdrop{background:#000a}.credits h3{margin:0 0 4px;font-family:Georgia,serif}.credits h4{margin:14px 0 4px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--lime)}.credits ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}.credits li.mut{list-style:none;margin-left:-18px;font-size:13px;opacity:.8}.cr-note{margin:0;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -153,7 +154,7 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
     <p>Av. Orcalino Santos, Centro — Caldas Novas/GO<br>
     <a href="https://instagram.com/cervantegastrobar" target="_blank" rel="noopener">@cervantegastrobar</a> ·
     Rodízio de pizzas</p>
-    <p>Fotos ilustrativas; foto do salão ilustrativa. Fotos de drinks via Wikimedia Commons: Aperol Spritz (Missvain, CC0), Piña Colada (Andy Li, CC0), Negroni (Will Shenton, CC BY-SA 3.0) e Blue Lagoon (John Phelan, CC BY-SA 3.0). Imagens de garrafas e latas: Open Food Facts e sites das marcas, pertencem aos respectivos fabricantes.</p>
+    <p><button type="button" class="credbtn" id="credOpen">📷 Créditos das fotos e bebidas</button></p>
     <p>Itens e valores conforme o cardápio Cervante Nota 10, sujeitos a alteração.</p>
     <p>Protótipo criado pela <b>WM Creat Studio</b> · <a href="https://instagram.com/wmcreatstudio" target="_blank" rel="noopener">@wmcreatstudio</a></p>
   </footer>
@@ -167,6 +168,19 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
 <dialog id="rota" class="mapdlg" aria-label="Como chegar"><h3 style="margin:0">📍 Como chegar</h3><p style="margin:4px 0;color:var(--muted);font-size:14px">Av. Orcalino Santos · Centro · Caldas Novas – GO</p>
 <div class="mapbox"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Cervante+Gastrobar+Avenida+Orcalino+Santos+Caldas+Novas+GO&amp;z=15&amp;output=embed"></iframe><a class="ov" href="https://www.google.com/maps/dir/?api=1&destination=Cervante+Gastrobar+Avenida+Orcalino+Santos+Centro+Caldas+Novas+GO" target="_blank" rel="noopener"><span>Toque no mapa para abrir a rota</span></a></div>
 <form method="dialog"><button class="btn ghost" style="width:100%;justify-content:center">Fechar</button></form></dialog>
+<dialog id="credits" class="credits" aria-label="Créditos das fotos e bebidas">
+  <h3>Créditos das fotos e bebidas</h3>
+  <p class="cr-note">Fotos ilustrativas. As marcas e imagens dos produtos pertencem aos respectivos fabricantes.</p>
+  <h4>Drinks</h4>
+  <ul><li>Aperol Spritz — Missvain · CC0</li><li>Piña Colada — Andy Li · CC0</li><li>Negroni — Will Shenton · CC BY-SA 3.0</li><li>Blue Lagoon — John Phelan · CC BY-SA 3.0</li><li class="mut">Fonte: Wikimedia Commons</li></ul>
+  <h4>Cervejas, refrigerantes e destilados</h4>
+  <ul><li>Spaten, Coca-Cola, Soda Antarctica, Red Bull, Monster, Tanqueray, Absolut, Chivas e Licor 43</li><li class="mut">Fonte: Open Food Facts e sites das marcas</li></ul>
+  <h4>Vinhos e espumantes</h4>
+  <ul><li>Concha y Toro Reservado, Casa Perini Moscatel, Chandon Passion e DV Catena</li><li class="mut">Fonte: sites das vinícolas e lojas parceiras</li></ul>
+  <h4>Salão</h4>
+  <ul><li>Imagem ilustrativa do ambiente</li></ul>
+  <form method="dialog"><button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px">Fechar</button></form>
+</dialog>
 <dialog id="cart" aria-label="Meu pedido">
   <h3>Meu pedido</h3>
   <div id="cartList"></div>
@@ -332,6 +346,7 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t||
  document.querySelectorAll('#menu section').forEach(x=>x.style.display=x.dataset.hide?'none':'');
  $('#noRes').style.display='none';(document.getElementById(tabSel==='todos'?'menu':tabSel)).scrollIntoView({behavior:'smooth',block:'start'})});
 document.querySelectorAll('.ev-cta[href^="#"]').forEach(l=>l.addEventListener('click',e=>{const t=document.querySelector('.tab[data-tab="'+l.getAttribute('href').slice(1)+'"]');if(t){e.preventDefault();t.click()}}));
+$('#credOpen').addEventListener('click',()=>$('#credits').showModal());
 ['rotaOpen','rotaOpen2'].forEach(id=>{const a=$('#'+id);if(a)a.addEventListener('click',e=>{e.preventDefault();$('#rota').showModal()})});
 
 /* título antes das pizzas incluídas */
