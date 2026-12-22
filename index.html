@@ -78,6 +78,24 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
 .mapdlg{width:min(560px,94vw);border:1px solid var(--line);border-radius:18px;background:#10291d;color:var(--cream);padding:14px}.mapdlg::backdrop{background:#000a}.mapbox{position:relative;border-radius:12px;overflow:hidden;margin:10px 0}.mapbox iframe{width:100%;height:300px;border:0;display:block}.mapbox a.ov{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px;text-decoration:none}.mapbox a.ov span{background:linear-gradient(135deg,var(--lime),#7fae3f);color:#12260f;font-weight:700;padding:9px 16px;border-radius:999px}
 #menu section{scroll-margin-top:150px}
 @media(max-width:480px){.bar{gap:4px;padding:6px}.bar a,.bar .cartbtn{font-size:13px!important;padding:10px 4px}.bar a.main{flex:1.4}.tab,.tab.big{font-size:15px;padding:9px 14px}.tab-sub{display:none}}
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.ev{--c:var(--lime);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));transition:transform .2s,border-color .2s,box-shadow .2s}
+.ev::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--c),transparent)}
+.ev:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 16px 34px -18px var(--c)}
+.ev-alm{--c:#f2c14e}.ev-jan{--c:#8fb4ff}.ev-sem{--c:var(--lime)}.ev-fim{--c:#ff8f6b}.ev-niver{--c:#ff7fb0}.ev-doce{--c:#d9a066}
+.ev-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ev-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font-size:24px;background:color-mix(in srgb,var(--c) 20%,#0000);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.ev-tag{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0000);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);padding:6px 12px;border-radius:999px}
+.ev-time{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(34px,8vw,44px);line-height:1;color:var(--c);margin-top:4px;display:flex;align-items:center;gap:8px}
+.ev-time i{font-style:normal;opacity:.55;font-weight:400}
+.ev h3{margin:2px 0 0;font-size:21px;font-family:Georgia,serif}.ev p{margin:0;color:var(--muted);font-size:15px;line-height:1.5;flex:1}
+.ev-deal{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#00000040;border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);font-size:14.5px}
+.ev-deal b{font-family:Georgia,serif;font-size:24px;color:var(--c)}
+.dias{display:flex;gap:6px}.dias b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:12.5px;font-weight:800;color:#c4cdb980;border:1px solid #ffffff1f}
+.dias b.on{background:var(--c);border-color:var(--c);color:#10210f}
+.ev-cta{margin-top:4px;align-self:flex-start;text-decoration:none;font-weight:800;font-size:14.5px;color:var(--c);padding:8px 0;border-bottom:2px solid color-mix(in srgb,var(--c) 50%,transparent);display:inline-flex;gap:6px;transition:gap .2s,border-color .2s}
+.ev-cta:hover{border-color:var(--c);gap:10px}
+@media(prefers-reduced-motion:reduce){.ev{transition:none}}
 </style>
 </head>
 <body>
@@ -114,13 +132,31 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
   <p class="empty" id="noRes">Nenhum item encontrado. Tente outra palavra 🍻</p>
 
   <section id="experiencia">
-    <h2>A experiência Cervante Nota 10</h2>
-    <p class="note">Rodízio de pizzas para a família e para a turma.</p>
-    <div class="exp">
-      <div class="card"><div class="ic">🍕</div><h3>37 sabores salgados</h3><p>Especiais, clássicas, receitas da casa, aves e defumados.</p></div>
-      <div class="card"><div class="ic">🍫</div><h3>Pizzas doces</h3><p>13 sabores de pizza doce e 2 calzones para fechar a noite.</p></div>
-      <div class="card"><div class="ic">🥤</div><h3>Refil incluso</h3><p>Refrigerante refil à vontade, todos os dias, no rodízio.</p></div>
-      <div class="card"><div class="ic">🎂</div><h3>Aniversariante não paga</h3><p>Em mesas a partir de 10 pessoas, só o aniversariante do dia não paga o rodízio.</p></div>
+    <h2>Um dia inteiro de pizza</h2>
+    <p class="note">Almoço, jantar e rodízio — cada horário com o seu ritual.</p>
+    <div class="agenda">
+      <article class="ev ev-alm"><div class="ev-top"><span class="ev-ic">☀️</span><span class="ev-tag">Almoço</span></div>
+        <div class="ev-time">11h30<i>–</i>14h30</div><h3>Pizza no almoço</h3>
+        <p>Chegue sem pressa: 37 sabores salgados e refrigerante refil à vontade.</p>
+        <a class="ev-cta" href="#rodizio">Ver o rodízio <span aria-hidden="true">→</span></a></article>
+      <article class="ev ev-jan"><div class="ev-top"><span class="ev-ic">🌙</span><span class="ev-tag">Jantar</span></div>
+        <div class="ev-time">17h<i>–</i>0h</div><h3>Noite de rodízio</h3>
+        <p>Pizzas salgadas, doces e calzones saindo do forno, com drinks, chopp e vinhos para brindar.</p>
+        <a class="ev-cta" href="#drinks">Ver os drinks <span aria-hidden="true">→</span></a></article>
+      <article class="ev ev-sem"><div class="ev-top"><span class="ev-ic">🍕</span><span class="ev-tag">Segunda a quinta</span></div>
+        <div class="ev-deal"><span>Rodízio por pessoa</span><b>R$ 69,90</b></div><div class="dias" aria-label="Dias"><b class="">D</b><b class="on">S</b><b class="on">T</b><b class="on">Q</b><b class="on">Q</b><b class="">S</b><b class="">S</b></div>
+        <p>Refrigerante refil incluso.</p>
+        <a class="ev-cta" href="https://wa.me/5564992450906?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20Cervante%20Nota%2010.%0APessoas%3A%20%0AData%3A%20%0AHor%C3%A1rio%3A%20" target="_blank" rel="noopener">Reservar pelo WhatsApp <span aria-hidden="true">→</span></a></article>
+      <article class="ev ev-fim"><div class="ev-top"><span class="ev-ic">🎉</span><span class="ev-tag">Sexta a domingo</span></div>
+        <div class="ev-deal"><span>Rodízio por pessoa</span><b>R$ 79,90</b></div><div class="dias" aria-label="Dias"><b class="on">D</b><b class="">S</b><b class="">T</b><b class="">Q</b><b class="">Q</b><b class="on">S</b><b class="on">S</b></div>
+        <p>Vale também nos feriados. Refrigerante refil incluso.</p>
+        <a class="ev-cta" href="https://wa.me/5564992450906?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20Cervante%20Nota%2010.%0APessoas%3A%20%0AData%3A%20%0AHor%C3%A1rio%3A%20" target="_blank" rel="noopener">Reservar pelo WhatsApp <span aria-hidden="true">→</span></a></article>
+      <article class="ev ev-niver"><div class="ev-top"><span class="ev-ic">🎂</span><span class="ev-tag">Aniversariante</span></div><h3>Aniversariante não paga</h3>
+        <p>Em mesas a partir de 10 pessoas, só o aniversariante do dia não paga o rodízio.</p>
+        <a class="ev-cta" href="https://wa.me/5564992450906?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20no%20Cervante%20Nota%2010.%0APessoas%3A%20%0AData%3A%20%0AHor%C3%A1rio%3A%20" target="_blank" rel="noopener">Reservar a mesa <span aria-hidden="true">→</span></a></article>
+      <article class="ev ev-doce"><div class="ev-top"><span class="ev-ic">🍫</span><span class="ev-tag">Para fechar</span></div><h3>Pizzas doces e calzones</h3>
+        <p>13 sabores de pizza doce e 2 calzones para fechar a noite.</p>
+        <a class="ev-cta" href="#doces">Ver as doces <span aria-hidden="true">→</span></a></article>
     </div>
   </section>
 
@@ -305,6 +341,7 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t||
  $('#q').value='';document.querySelectorAll('#menu [data-s]').forEach(el=>el.style.display='');
  document.querySelectorAll('#menu section').forEach(x=>x.style.display=x.dataset.hide?'none':'');
  $('#noRes').style.display='none';(document.getElementById(tabSel==='todos'?'menu':tabSel)).scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('.ev-cta[href^="#"]').forEach(l=>l.addEventListener('click',e=>{const t=document.querySelector('.tab[data-tab="'+l.getAttribute('href').slice(1)+'"]');if(t){e.preventDefault();t.click()}}));
 ['rotaOpen','rotaOpen2'].forEach(id=>{const a=$('#'+id);if(a)a.addEventListener('click',e=>{e.preventDefault();$('#rota').showModal()})});
 /* aberto agora: almoço 11h30–14h30 e jantar 17h–0h */
 (function(){const p=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),h=+p.find(x=>x.type==='hour').value%24+ +p.find(x=>x.type==='minute').value/60;
