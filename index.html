@@ -110,6 +110,7 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
 .niver .ic{font-size:32px}.niver b{display:block;font-family:Georgia,serif;font-size:19px}.niver span{color:var(--muted);font-size:14.5px}
 .top{border-bottom:0}.top::after{content:'';display:block;height:3px;background:linear-gradient(90deg,#1f9d4a 0 33.3%,#f6efe0 33.3% 66.6%,#e00512 66.6%)}
 .hero h1{letter-spacing:0;text-shadow:none}
+.inc-head{margin:44px 0 26px;padding:22px 20px;border-radius:20px;text-align:center;border:1px dashed color-mix(in srgb,var(--lime) 50%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--lime) 10%,#0000),#0000)}.inc-head h2{margin:6px 0 6px;font-size:clamp(26px,5vw,36px)}.inc-head p{margin:0 auto;max-width:560px;color:var(--muted);font-size:15.5px}.inc-k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--lime);border:1px solid color-mix(in srgb,var(--lime) 45%,transparent);padding:5px 12px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -360,6 +361,11 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t||
 document.querySelectorAll('.ev-cta[href^="#"]').forEach(l=>l.addEventListener('click',e=>{const t=document.querySelector('.tab[data-tab="'+l.getAttribute('href').slice(1)+'"]');if(t){e.preventDefault();t.click()}}));
 ['rotaOpen','rotaOpen2'].forEach(id=>{const a=$('#'+id);if(a)a.addEventListener('click',e=>{e.preventDefault();$('#rota').showModal()})});
 
+/* título antes das pizzas incluídas */
+(function(){const sec=document.getElementById('pizzas-especiais');if(!sec)return;
+ const d=document.createElement('div');d.className='inc-head';
+ d.innerHTML='<span class="inc-k">Incluídas no rodízio</span><h2>Sabores do rodízio</h2><p>Estes são os sabores que saem do forno no rodízio. Eles não têm preço à parte: é só escolher quais provar.</p>';
+ sec.insertBefore(d,sec.firstChild)})();
 /* destaque do rodízio */
 (function(){const g=document.querySelector('#rodizio .grid');if(!g)return;
  const dias=on=>'<div class="dias" aria-label="Dias">'+[...'DSTQQSS'].map((l,i)=>`<b${on.includes(i)?' class="on"':''}>${l}</b>`).join('')+'</div>';
