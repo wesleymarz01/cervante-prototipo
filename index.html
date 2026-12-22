@@ -319,7 +319,7 @@ function renderCart(){const ks=Object.keys(cart);let t=0,n=0;
  $('#cartTot').textContent=brl(t);$('#cartN').textContent=n;$('#cartSend').disabled=!n}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-u],[data-d]');if(!b)return;
  if(b.dataset.add){const [nome,v,pr]=b.dataset.add.split('|');const k=nome+'|'+v+'|'+pr;
-  cart[k]=cart[k]||{nome,v,p:num(pr),q:0};cart[k].q++;b.textContent='✓ Adicionado';setTimeout(()=>{b.textContent='+ '+(v||'Pedir')},900)}
+  cart[k]=cart[k]||{nome,v,p:num(pr),q:0};cart[k].q++;b.textContent='✓ Adicionado';setTimeout(()=>{b.textContent='+ '+(v||'Adicionar')},900)}
  else{const k=b.dataset.u||b.dataset.d;if(b.dataset.u)cart[k].q++;else if(--cart[k].q<=0)delete cart[k]}
  renderCart()});
 $('#cartOpen').onclick=()=>{renderCart();$('#cart').showModal()};
