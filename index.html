@@ -96,6 +96,18 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold);
 .ev-cta{margin-top:4px;align-self:flex-start;text-decoration:none;font-weight:800;font-size:14.5px;color:var(--c);padding:8px 0;border-bottom:2px solid color-mix(in srgb,var(--c) 50%,transparent);display:inline-flex;gap:6px;transition:gap .2s,border-color .2s}
 .ev-cta:hover{border-color:var(--c);gap:10px}
 @media(prefers-reduced-motion:reduce){.ev{transition:none}}
+.rod{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:6px}
+.plan{--c:var(--lime);position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--c) 16%,#0000),#0000 60%),linear-gradient(160deg,var(--panel2),var(--panel))}
+.plan.fim{--c:#ff9c78}
+.plan .pl-k{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--c)}
+.plan .pl-p{display:flex;align-items:baseline;gap:8px;font-family:Georgia,serif;color:var(--cream)}
+.plan .pl-p small{font:600 15px system-ui;color:var(--muted)}.plan .pl-p b{font-size:clamp(40px,10vw,52px);line-height:1;color:var(--c)}
+.plan ul{list-style:none;margin:2px 0;padding:0;display:grid;gap:6px;color:var(--muted);font-size:15px}
+.plan li::before{content:"✓";color:var(--c);font-weight:800;margin-right:8px}
+.plan .hoje{position:absolute;top:16px;right:16px;display:none;background:var(--c);color:#10210f;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.plan.is-hoje{box-shadow:0 0 0 2px var(--c),0 18px 40px -20px var(--c)}.plan.is-hoje .hoje{display:block}
+.niver{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;border:1px dashed #ff7fb0aa;background:linear-gradient(100deg,#ff7fb024,#0000 70%)}
+.niver .ic{font-size:32px}.niver b{display:block;font-family:Georgia,serif;font-size:19px}.niver span{color:var(--muted);font-size:14.5px}
 </style>
 </head>
 <body>
@@ -332,7 +344,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 $('#q').addEventListener('input',e=>{const q=norm(e.target.value.trim());let any=false;if(q&&tabSel!=='todos'){tabSel='todos';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab==='todos'));document.querySelectorAll('#menu section').forEach(x=>x.dataset.hide='')}
  document.querySelectorAll('#menu section').forEach(s=>{let n=0;
   s.querySelectorAll('[data-s]').forEach(el=>{const ok=!q||norm(el.dataset.s).includes(q);el.style.display=ok?'':'none';if(ok)n++});
-  s.style.display=(n&&!s.dataset.hide)?'':'none';if(n&&!s.dataset.hide)any=true});
+  const sh=(n||(!q&&!s.querySelector('[data-s]')))&&!s.dataset.hide;s.style.display=sh?'':'none';if(sh)any=true});
  $('#noRes').style.display=any?'none':'block'});
 let tabSel='todos';
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t||!t.dataset.tab)return;e.preventDefault();tabSel=t.dataset.tab;
@@ -343,6 +355,18 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t||
  $('#noRes').style.display='none';(document.getElementById(tabSel==='todos'?'menu':tabSel)).scrollIntoView({behavior:'smooth',block:'start'})});
 document.querySelectorAll('.ev-cta[href^="#"]').forEach(l=>l.addEventListener('click',e=>{const t=document.querySelector('.tab[data-tab="'+l.getAttribute('href').slice(1)+'"]');if(t){e.preventDefault();t.click()}}));
 ['rotaOpen','rotaOpen2'].forEach(id=>{const a=$('#'+id);if(a)a.addEventListener('click',e=>{e.preventDefault();$('#rota').showModal()})});
+
+/* destaque do rodízio */
+(function(){const g=document.querySelector('#rodizio .grid');if(!g)return;
+ const dias=on=>'<div class="dias" aria-label="Dias">'+[...'DSTQQSS'].map((l,i)=>`<b${on.includes(i)?' class="on"':''}>${l}</b>`).join('')+'</div>';
+ const wa='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(['Olá! Quero reservar uma mesa no Cervante Nota 10.','Pessoas: ','Data: ','Horário: '].join(String.fromCharCode(10)));
+ const inc='<ul><li>Pizzas salgadas e doces à vontade</li><li>Refrigerante refil incluso</li></ul>';
+ g.className='rod';
+ g.innerHTML=`<article class="plan sem" data-d="1,2,3,4"><span class="hoje">Hoje</span><span class="pl-k">Segunda a quinta</span><div class="pl-p"><small>R$</small><b>69,90</b><small>por pessoa</small></div>${dias([1,2,3,4])}${inc}</article>
+<article class="plan fim" data-d="0,5,6"><span class="hoje">Hoje</span><span class="pl-k">Sexta a domingo e feriados</span><div class="pl-p"><small>R$</small><b>79,90</b><small>por pessoa</small></div>${dias([0,5,6])}${inc}</article>
+<div class="niver"><span class="ic">🎂</span><div><b>Aniversariante não paga!</b><span>Em mesas a partir de 10 pessoas, só o aniversariante do dia não paga o rodízio.</span></div><a class="btn" style="margin-left:auto" href="${wa}" target="_blank" rel="noopener">Reservar</a></div>`;
+ const wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short'}).format(new Date())];
+ g.querySelectorAll('.plan').forEach(p=>p.classList.toggle('is-hoje',p.dataset.d.split(',').map(Number).includes(wd)))})();
 /* aberto agora: almoço 11h30–14h30 e jantar 17h–0h */
 (function(){const p=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),h=+p.find(x=>x.type==='hour').value%24+ +p.find(x=>x.type==='minute').value/60;
  const open=(h>=11.5&&h<14.5)||h>=17;
