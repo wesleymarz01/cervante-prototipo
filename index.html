@@ -335,6 +335,8 @@ const MENU=[
  ['Santa Helena','Cabernet Sauvignon, Carménère ou Sauvignon Blanc.','79,90'],
  ['Casa Valduga Naturelle','Tinto suave.','129,90']]}
 ];
+/* ordem: rodízio, bebidas primeiro; pizzas incluídas (só amostra) por último */
+{const ord=['rodizio','drinks','gins','cervejas','sem-alcool','doses','vinhos','pizzas-especiais','pizzas-classicas','pizzas-casa','pizzas-aves','doces'];MENU.sort((x,y)=>ord.indexOf(x.id)-ord.indexOf(y.id))}
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#tabs').innerHTML='<a class="tab on" href="#menu" data-tab="todos">🍽️ Todos</a>'+MENU.map(c=>`<a class="tab" href="#${c.id}" data-tab="${c.id}">${c.icone} ${c.nome}</a>`).join('')+'<a class="tab" href="#experiencia">✨ Experiência</a>';
